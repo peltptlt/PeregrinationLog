@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peregrination Log</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#f3f6f4;--ink:#17332f;--line:#c9d6d1;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#14211f;--ink:#e3eeea;--line:#324844}}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif}
+aside{width:300px;overflow:auto;padding:16px;border-right:1px solid var(--line)}
+#map{flex:1}
+h1{font-size:1.3rem;margin:0 0 12px}
+#tags{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;background:none;cursor:pointer}
+#tags button{border:2px solid var(--c);border-radius:99px;padding:4px 10px}
+#tags button[aria-pressed=false]{opacity:.4}
+#list{list-style:none;padding:0}
+#list button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 0}
+.pin{width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
+.pin span{transform:rotate(45deg)}
+@media (max-width:640px){body{flex-direction:column-reverse}aside{width:auto;height:40dvh;border:0}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Peregrination Log</h1>
+  <div id="tags"></div>
+  <ul id="list"></ul>
+  <small>地図をクリックすると、追加用の1行が表示されます。</small>
+</aside>
+<div id="map"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="places.js"></script>
+<script>
+// タグを増やすときはここに追加
+const TAGS = {
+  "景色":{icon:"🏞️",color:"#2e8b57"},
+  "温泉":{icon:"♨️",color:"#d9534f"},
+  "食事":{icon:"🍽️",color:"#e69500"},
+  "ラーメン":{icon:"🍜",color:"#7b52ab"}
+};
+const map = L.map("map").setView([36.2, 137.5], 5);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const active = new Set(Object.keys(TAGS));
+const items = PLACES.map(p => {
+  const t = TAGS[p.tag] || {icon:"📍",color:"#666"};
+  const marker = L.marker([p.lat, p.lng], {icon: L.divIcon({
+    className:"", iconSize:[32,32], iconAnchor:[16,38], popupAnchor:[0,-36],
+    html:`<div class="pin" style="background:${t.color}"><span>${t.icon}</span></div>`
+  })}).bindPopup(`<b>${esc(p.name)}</b><br>${t.icon} ${esc(p.tag)} ${esc(p.date)}<br>${esc(p.memo)}`);
+  return {p, t, marker};
+});
+
+function render(){
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  items.forEach(({p,t,marker}) => {
+    if (TAGS[p.tag] && !active.has(p.tag)) return marker.remove();
+    marker.addTo(map);
+    const li = document.createElement("li");
+    li.innerHTML = `<button>${t.icon} ${esc(p.name)}</button>`;
+    li.onclick = () => { map.setView([p.lat,p.lng], 14); marker.openPopup(); };
+    list.append(li);
+  });
+}
+
+Object.entries(TAGS).forEach(([name,t]) => {
+  const b = document.createElement("button");
+  b.textContent = `${t.icon} ${name} ${PLACES.filter(p => p.tag === name).length}`;
+  b.style.setProperty("--c", t.color);
+  b.setAttribute("aria-pressed", "true");
+  b.onclick = () => {
+    active.has(name) ? active.delete(name) : active.add(name);
+    b.setAttribute("aria-pressed", active.has(name));
+    render();
+  };
+  document.getElementById("tags").append(b);
+});
+render();
+if (items.length) map.fitBounds(L.featureGroup(items.map(i => i.marker)).getBounds(), {padding:[40,40]});
+
+map.on("click", e => {
+  const line = `{ name: "名前", lat: ${e.latlng.lat.toFixed(5)}, lng: ${e.latlng.lng.toFixed(5)}, tag: "景色", date: "", memo: "" },`;
+  const box = document.createElement("textarea");
+  box.value = line; box.rows = 5; box.cols = 28; box.readOnly = true;
+  box.onfocus = () => box.select();
+  L.popup().setLatLng(e.latlng).setContent(box).openOn(map);
+});
+</script>
+</body>
+</html>
