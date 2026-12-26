@@ -23,6 +23,7 @@ const GROUPS = {
     { name: "気晴らしの池", lat: 38.2468991, lng: 140.1244431, date: "", memo: "蓮と菖蒲", url: "https://www.google.co.jp/maps/place/%E6%B0%97%E6%99%B4%E3%82%89%E3%81%97%E3%81%AE%E6%B1%A0/@38.2464688,140.1227188,18.08z/data=!4m6!3m5!1s0x5f8bbbcc4ded617b:0xec3ca9f88527fa6d!8m2!3d38.2468991!4d140.1244431!16s%2Fg%2F11f65gqpzs?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "加茂湖展望の丘（原黒）", lat: 38.0675492, lng: 138.4384696, date: "", memo: "牡蠣養殖", url: "https://www.google.co.jp/maps/place/%E5%8A%A0%E8%8C%82%E6%B9%96%E5%B1%95%E6%9C%9B%E3%81%AE%E4%B8%98%EF%BC%88%E5%8E%9F%E9%BB%92%EF%BC%89/@38.0681046,138.4396314,18z/data=!4m6!3m5!1s0x5ff35c4ad78dc851:0x6c905749dbe6078f!8m2!3d38.0675492!4d138.4384696!16s%2Fg%2F11fz9y30d6?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "称名滝見台園地", lat: 36.5751234, lng: 137.5195536, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E7%A7%B0%E5%90%8D%E6%BB%9D%E8%A6%8B%E5%8F%B0%E5%9C%92%E5%9C%B0/@36.57519,137.5210593,17.92z/data=!4m6!3m5!1s0x5ff7e8cf26c38309:0xc9fedac5762c73!8m2!3d36.5751234!4d137.5195536!16s%2Fg%2F11c30_txz8?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "まぢトンネル", lat: 35.3570213, lng: 134.2394222, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%81%BE%E3%81%A2%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB/@35.3568264,134.2390385,18.96z/data=!4m6!3m5!1s0x355597f346a92f5b:0x80bb742228588a2e!8m2!3d35.3570213!4d134.2394222!16s%2Fg%2F11p20rgjx5?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
 
   // ===== 温泉 =====

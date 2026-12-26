@@ -106,7 +106,7 @@ function initMap(){
 
     if (location.search === "?edit") map.addListener("click", e => {
     const box = document.createElement("textarea");
-    box.value = `{ name: "名前", lat: ${e.latLng.lat().toFixed(5)}, lng: ${e.latLng.lng().toFixed(5)}, tag: "景色", date: "", memo: "" },`;
+    box.value = `{ name: "名前", lat: ${e.latLng.lat().toFixed(5)}, lng: ${e.latLng.lng().toFixed(5)}, date: "", memo: "" },`;
     box.rows = 5; box.cols = 28; box.readOnly = true;
     box.onfocus = () => box.select();
     info.setContent(box);
@@ -129,12 +129,12 @@ if (location.search === "?edit") {
   out.onfocus = () => out.select();
   input.oninput = () => {
     const u = input.value;
-    const m = u.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/);
+    const m = [...u.matchAll(/!3d(-?[\d.]+)!4d(-?[\d.]+)/g)].pop();
     if (!m) { out.value = "場所を開いた状態の長いURLを貼ってください"; return; }
     const n = u.match(/\/place\/([^\/]+)/);
     let name = "名前";
     try { if (n) name = decodeURIComponent(n[1].replace(/\+/g, " ")); } catch {}
-    out.value = `{ name: ${JSON.stringify(name)}, lat: ${m[1]}, lng: ${m[2]}, tag: "景色", date: "", memo: "", url: ${JSON.stringify(u)} },`;
+    out.value = `{ name: ${JSON.stringify(name)}, lat: ${m[1]}, lng: ${m[2]}, date: "", memo: "", url: ${JSON.stringify(u)} },`;
   };
   document.querySelector("aside h1").after(input, out);
 }
