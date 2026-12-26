@@ -43,9 +43,11 @@ const TAGS = {
   "食事":{icon:"🍽️",color:"#e69500"},
   "景色":{icon:"🏞️",color:"#2e8b57"},
   "温泉":{icon:"♨️",color:"#d9534f"},
+  "鑑賞":{icon:"🏛️",color:"#3b6fb6"},
   "物産":{icon:"🧺",color:"#8d6e43"},
-  "見学":{icon:"🏛️",color:"#3b6fb6"},
 };
+// tag は "温泉" でも ["温泉","景色"] でもOK(先頭がピンの色と絵文字になる)
+const tagsOf = p => [].concat(p.tag || []);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function initMap(){
@@ -55,7 +57,7 @@ function initMap(){
   const bounds = new google.maps.LatLngBounds();
 
   const items = PLACES.map(p => {
-    const t = TAGS[p.tag] || {icon:"📍",color:"#666"};
+    const t = TAGS[tagsOf(p)[0]] || {icon:"📍",color:"#666"};
     const pin = document.createElement("div");
     pin.className = "pin";
     pin.style.background = t.color;
@@ -63,7 +65,7 @@ function initMap(){
     const position = {lat:p.lat, lng:p.lng};
     const marker = new google.maps.marker.AdvancedMarkerElement({map, position, content:pin, title:p.name, gmpClickable:true});
     const open = () => {
-      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b><br>${t.icon} ${esc(p.tag)} ${esc(p.date)}<br>${esc(p.memo)}<br><a href="${esc(p.url?.startsWith("https://") ? p.url : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name))}" target="_blank" rel="noopener">Googleマップで開く</a></div>`);
+      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b><br>${tagsOf(p).map(n => (TAGS[n]?.icon || "📍") + " " + esc(n)).join(" ")} ${esc(p.date)}<br>${esc(p.memo)}<br><a href="${esc(p.url?.startsWith("https://") ? p.url : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name))}" target="_blank" rel="noopener">Googleマップで開く</a></div>`);
       info.open({map, anchor:marker});
     };
     marker.addListener("click", open);
@@ -76,7 +78,8 @@ function initMap(){
     list.innerHTML = "";
     info.close();
     items.forEach(({p,t,marker,open}) => {
-      const show = !TAGS[p.tag] || active.has(p.tag);
+      const known = tagsOf(p).filter(n => TAGS[n]);
+      const show = !known.length || known.some(n => active.has(n));
       marker.map = show ? map : null;
       if (!show) return;
       const li = document.createElement("li");
@@ -88,7 +91,7 @@ function initMap(){
 
   Object.entries(TAGS).forEach(([name,t]) => {
     const b = document.createElement("button");
-    b.textContent = `${t.icon} ${name} ${PLACES.filter(p => p.tag === name).length}`;
+    b.textContent = `${t.icon} ${name} ${PLACES.filter(p => tagsOf(p).includes(name)).length}`;
     b.style.setProperty("--c", t.color);
     b.setAttribute("aria-pressed", "true");
     b.onclick = () => {
