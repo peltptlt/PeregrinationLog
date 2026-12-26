@@ -25,6 +25,12 @@ const GROUPS = {
     { name: "称名滝見台園地", lat: 36.5751234, lng: 137.5195536, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E7%A7%B0%E5%90%8D%E6%BB%9D%E8%A6%8B%E5%8F%B0%E5%9C%92%E5%9C%B0/@36.57519,137.5210593,17.92z/data=!4m6!3m5!1s0x5ff7e8cf26c38309:0xc9fedac5762c73!8m2!3d36.5751234!4d137.5195536!16s%2Fg%2F11c30_txz8?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "天地魔闘の構えの地", lat: 35.2640436, lng: 135.5529115, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%80%92601-0751+%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8D%97%E4%B8%B9%E5%B8%82%E7%BE%8E%E5%B1%B1%E7%94%BA%E5%B3%B6%E4%B8%8A%E5%B0%8F%E6%A0%97%E6%A0%96/@35.2639239,135.5517156,18z/data=!3m1!4b1!4m6!3m5!1s0x600035bb38287857:0x2ea1b31623ccd5e3!8m2!3d35.2640436!4d135.5529115!16s%2Fg%2F1pxxxtk_1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "まぢトンネル", lat: 35.3570213, lng: 134.2394222, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%81%BE%E3%81%A2%E3%83%88%E3%83%B3%E3%83%8D%E3%83%AB/@35.3568264,134.2390385,18.96z/data=!4m6!3m5!1s0x355597f346a92f5b:0x80bb742228588a2e!8m2!3d35.3570213!4d134.2394222!16s%2Fg%2F11p20rgjx5?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "小鹿渓", lat: 35.3725763, lng: 133.9670381, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%B0%8F%E9%B9%BF%E6%B8%93/@35.3723051,133.9672396,19.25z/data=!4m6!3m5!1s0x3555c494a2328a35:0x51cef789cf8383ac!8m2!3d35.3725763!4d133.9670381!16s%2Fg%2F121tby0r?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "少女レイのロケ地", lat: 34.8274463, lng: 131.9890236, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%B0%91%E5%A5%B3%E3%83%AC%E3%82%A4%E3%81%AE%E3%83%AD%E3%82%B1%E5%9C%B0/@34.827593,131.9888894,19.54z/data=!4m6!3m5!1s0x355aff005d9e13b5:0x7d389a0aff7a5eb4!8m2!3d34.8274463!4d131.9890236!16s%2Fg%2F11zdz1s10n?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "竜桜公園", lat: 34.24235, lng: 134.0341228, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E7%AB%9C%E6%A1%9C%E5%85%AC%E5%9C%92/@34.2407105,134.0285003,15.79z/data=!4m6!3m5!1s0x3553c16e09ecc997:0x9266d9f9fa49dd93!8m2!3d34.24235!4d134.0341228!16s%2Fg%2F11c7489brm?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "父母ヶ浜", lat: 34.1909187, lng: 133.6488583, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E7%88%B6%E6%AF%8D%E3%83%B6%E6%B5%9C/@34.0047897,134.0313757,9.87z/data=!4m6!3m5!1s0x35517817afcab1b5:0x8fea83b66ddc84a1!8m2!3d34.1909187!4d133.6488583!16s%2Fg%2F11h37v9w5q?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "御厨人窟 神明窟", lat: 33.2517038, lng: 134.180564, date: "", memo: "", url: "www.google.co.jp/maps/place/御厨人窟+神明窟/@33.2510371,134.178962,17.75z/data=!4m6!3m5!1s0x354d8c24e13a5d3d:0x3b90ad4a8bdbfda!8m2!3d33.2517038!4d134.180564!16s%2Fg%2F120sp_k6?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "手結港可動橋", lat: 33.5284597, lng: 133.7564364, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E6%89%8B%E7%B5%90%E6%B8%AF%E5%8F%AF%E5%8B%95%E6%A9%8B/@33.5244451,133.7563643,13.37z/data=!4m6!3m5!1s0x354e0035ec5418ad:0x4a89be94722ecd3f!8m2!3d33.5284597!4d133.7564364!16s%2Fg%2F121l0vsh?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
 
   // ===== 温泉 =====
@@ -33,15 +39,17 @@ const GROUPS = {
     { name: "リブマックスリゾート函館 鹿部温泉", lat: 42.0722658, lng: 140.7719262, date: "", memo: "リゾートホテル", url: "https://www.google.co.jp/maps/place/%E3%83%AA%E3%83%96%E3%83%9E%E3%83%83%E3%82%AF%E3%82%B9%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E5%87%BD%E9%A4%A8+%E9%B9%BF%E9%83%A8%E6%B8%A9%E6%B3%89/@42.0736062,140.7684096,16.04z/data=!4m9!3m8!1s0x5f9fb3da7933d8ed:0xb64c0fdfb5940c43!5m2!4m1!1i2!8m2!3d42.0722658!4d140.7719262!16s%2Fg%2F11z59l8l6b?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "柏温泉", lat: 40.8061488, lng: 140.4202655, date: "", memo: "※56.2℃", url: "https://www.google.co.jp/maps/place/%E6%9F%8F%E6%B8%A9%E6%B3%89/@40.8057822,140.4181179,18.67z/data=!4m6!3m5!1s0x5f9bbaade05963a1:0x81012b99c2e44fab!8m2!3d40.8061488!4d140.4202655!16s%2Fg%2F1tfy_z0m?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "りんご温泉", lat: 38.307552, lng: 140.1620498, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%82%8A%E3%82%93%E3%81%94%E6%B8%A9%E6%B3%89/@38.3192385,140.2806665,9.92z/data=!4m6!3m5!1s0x5f8bb93cad6ec4cf:0xaa66ec2cd1b4a66b!8m2!3d38.307552!4d140.1620498!16s%2Fg%2F11fll9_vky?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
-  ],
+    { name: "仏生山温泉", lat: 34.2817992, lng: 134.049321, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E4%BB%8F%E7%94%9F%E5%B1%B1%E6%B8%A9%E6%B3%89/@34.2707593,133.5764839,9.96z/data=!4m6!3m5!1s0x3553ea7811eeacf9:0xdc692a7800cfcdcf!8m2!3d34.2817992!4d134.049321!16s%2Fg%2F1tfzk4v9?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    ],
 
   // ===== 鑑賞 =====
   "鑑賞": [
+    { name: "室戸ドルフィンセンター", lat: 33.2682771, lng: 134.1596128, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%AE%A4%E6%88%B8%E3%83%89%E3%83%AB%E3%83%95%E3%82%A3%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/@33.2680762,134.1597027,19.5z/data=!4m6!3m5!1s0x354d8c24e13a5d3d:0xf27154ca500468d7!8m2!3d33.2682771!4d134.1596128!16s%2Fg%2F1tgb54kb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
 
   // ===== 物産 =====
   "物産": [
-    { name: "ストックバスターズ 燕店", lat: 37.6489605, lng: 138.9002424, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA+%E7%87%95%E5%BA%97/@37.7653528,138.5554257,9.54z/data=!4m6!3m5!1s0x5ff4e37ec4856975:0xbf8bc8429364bc81!8m2!3d37.6489605!4d138.9002424!16s%2Fg%2F1thl0pvg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "ストックバスターズ 燕店", lat: 37.6489605, lng: 138.9002424, date: "", memo: "金物", url: "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA+%E7%87%95%E5%BA%97/@37.7653528,138.5554257,9.54z/data=!4m6!3m5!1s0x5ff4e37ec4856975:0xbf8bc8429364bc81!8m2!3d37.6489605!4d138.9002424!16s%2Fg%2F1thl0pvg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
 };
 
