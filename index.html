@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peregrination Log</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--bg:#f3f6f4;--ink:#17332f;--line:#c9d6d1;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#14211f;--ink:#e3eeea;--line:#324844}}
@@ -19,7 +18,7 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
 #tags button[aria-pressed=false]{opacity:.4}
 #list{list-style:none;padding:0}
 #list button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 0}
-.pin{width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
+.pin{width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);cursor:pointer;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
 .pin span{transform:rotate(45deg)}
 @media (max-width:640px){body{flex-direction:column-reverse}aside{width:auto;height:40dvh;border:0}}
 </style>
@@ -32,9 +31,12 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
   <small>地図をクリックすると、追加用の1行が表示されます。</small>
 </aside>
 <div id="map"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="places.js"></script>
 <script>
+// API
+const API_KEY = "AIzaSyDucuUF2QeTstnjdeFVX4MutCEpkI829fY";
+const MAP_ID = "PeregrinationLog";
+
 // タグを増やすときはここに追加
 const TAGS = {
   "景色":{icon:"🏞️",color:"#2e8b57"},
@@ -42,58 +44,75 @@ const TAGS = {
   "食事":{icon:"🍽️",color:"#e69500"},
   "ラーメン":{icon:"🍜",color:"#7b52ab"}
 };
-const map = L.map("map").setView([36.2, 137.5], 5);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-}).addTo(map);
-
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const active = new Set(Object.keys(TAGS));
-const items = PLACES.map(p => {
-  const t = TAGS[p.tag] || {icon:"📍",color:"#666"};
-  const marker = L.marker([p.lat, p.lng], {icon: L.divIcon({
-    className:"", iconSize:[32,32], iconAnchor:[16,38], popupAnchor:[0,-36],
-    html:`<div class="pin" style="background:${t.color}"><span>${t.icon}</span></div>`
-  })}).bindPopup(`<b>${esc(p.name)}</b><br>${t.icon} ${esc(p.tag)} ${esc(p.date)}<br>${esc(p.memo)}`);
-  return {p, t, marker};
-});
 
-function render(){
-  const list = document.getElementById("list");
-  list.innerHTML = "";
-  items.forEach(({p,t,marker}) => {
-    if (TAGS[p.tag] && !active.has(p.tag)) return marker.remove();
-    marker.addTo(map);
-    const li = document.createElement("li");
-    li.innerHTML = `<button>${t.icon} ${esc(p.name)}</button>`;
-    li.onclick = () => { map.setView([p.lat,p.lng], 14); marker.openPopup(); };
-    list.append(li);
+function initMap(){
+  const map = new google.maps.Map(document.getElementById("map"), {center:{lat:36.2,lng:137.5}, zoom:5, mapId:MAP_ID});
+  const info = new google.maps.InfoWindow();
+  const active = new Set(Object.keys(TAGS));
+  const bounds = new google.maps.LatLngBounds();
+
+  const items = PLACES.map(p => {
+    const t = TAGS[p.tag] || {icon:"📍",color:"#666"};
+    const pin = document.createElement("div");
+    pin.className = "pin";
+    pin.style.background = t.color;
+    pin.innerHTML = `<span>${t.icon}</span>`;
+    const position = {lat:p.lat, lng:p.lng};
+    const marker = new google.maps.marker.AdvancedMarkerElement({map, position, content:pin, title:p.name, gmpClickable:true});
+    const open = () => {
+      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b><br>${t.icon} ${esc(p.tag)} ${esc(p.date)}<br>${esc(p.memo)}</div>`);
+      info.open({map, anchor:marker});
+    };
+    marker.addListener("click", open);
+    bounds.extend(position);
+    return {p, t, marker, open};
+  });
+
+  function render(){
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    info.close();
+    items.forEach(({p,t,marker,open}) => {
+      const show = !TAGS[p.tag] || active.has(p.tag);
+      marker.map = show ? map : null;
+      if (!show) return;
+      const li = document.createElement("li");
+      li.innerHTML = `<button>${t.icon} ${esc(p.name)}</button>`;
+      li.onclick = () => { map.setCenter(marker.position); map.setZoom(14); open(); };
+      list.append(li);
+    });
+  }
+
+  Object.entries(TAGS).forEach(([name,t]) => {
+    const b = document.createElement("button");
+    b.textContent = `${t.icon} ${name} ${PLACES.filter(p => p.tag === name).length}`;
+    b.style.setProperty("--c", t.color);
+    b.setAttribute("aria-pressed", "true");
+    b.onclick = () => {
+      active.has(name) ? active.delete(name) : active.add(name);
+      b.setAttribute("aria-pressed", active.has(name));
+      render();
+    };
+    document.getElementById("tags").append(b);
+  });
+  render();
+  if (items.length) map.fitBounds(bounds, 40);
+
+  map.addListener("click", e => {
+    const box = document.createElement("textarea");
+    box.value = `{ name: "名前", lat: ${e.latLng.lat().toFixed(5)}, lng: ${e.latLng.lng().toFixed(5)}, tag: "景色", date: "", memo: "" },`;
+    box.rows = 5; box.cols = 28; box.readOnly = true;
+    box.onfocus = () => box.select();
+    info.setContent(box);
+    info.setPosition(e.latLng);
+    info.open({map});
   });
 }
 
-Object.entries(TAGS).forEach(([name,t]) => {
-  const b = document.createElement("button");
-  b.textContent = `${t.icon} ${name} ${PLACES.filter(p => p.tag === name).length}`;
-  b.style.setProperty("--c", t.color);
-  b.setAttribute("aria-pressed", "true");
-  b.onclick = () => {
-    active.has(name) ? active.delete(name) : active.add(name);
-    b.setAttribute("aria-pressed", active.has(name));
-    render();
-  };
-  document.getElementById("tags").append(b);
-});
-render();
-if (items.length) map.fitBounds(L.featureGroup(items.map(i => i.marker)).getBounds(), {padding:[40,40]});
-
-map.on("click", e => {
-  const line = `{ name: "名前", lat: ${e.latlng.lat.toFixed(5)}, lng: ${e.latlng.lng.toFixed(5)}, tag: "景色", date: "", memo: "" },`;
-  const box = document.createElement("textarea");
-  box.value = line; box.rows = 5; box.cols = 28; box.readOnly = true;
-  box.onfocus = () => box.select();
-  L.popup().setLatLng(e.latlng).setContent(box).openOn(map);
-});
+const sc = document.createElement("script");
+sc.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&libraries=marker&loading=async&callback=initMap&language=ja&region=JP`;
+document.head.append(sc);
 </script>
 </body>
 </html>
