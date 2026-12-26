@@ -22,26 +22,7 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
 .pin span{transform:rotate(45deg)}
 @media (max-width:640px){body{flex-direction:column-reverse}aside{width:auto;height:40dvh;border:0}}
 
-</style><script>
-if (location.search === "?edit") {
-  const input = document.createElement("input");
-  input.placeholder = "GoogleマップのURLを貼る";
-  const out = document.createElement("textarea");
-  out.rows = 4; out.readOnly = true;
-  input.style.width = out.style.width = "100%";
-  out.onfocus = () => out.select();
-  input.oninput = () => {
-    const u = input.value;
-    const m = u.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/);
-    if (!m) { out.value = "場所を開いた状態の長いURLを貼ってください"; return; }
-    const n = u.match(/\/place\/([^\/]+)/);
-    let name = "名前";
-    try { if (n) name = decodeURIComponent(n[1].replace(/\+/g, " ")); } catch {}
-    out.value = `{ name: ${JSON.stringify(name)}, lat: ${m[1]}, lng: ${m[2]}, tag: "景色", date: "", memo: "" },`;
-  };
-  document.querySelector("aside h1").after(input, out);
-}
-</script>
+</style>
 
 </head>
 <body>
@@ -54,7 +35,7 @@ if (location.search === "?edit") {
 <script src="places.js"></script>
 <script>
 // API
-const API_KEY = "AIzaSyDucuUF2QeTstnjdeFVX4MutCEpkI829fY";
+const API_KEY = "ここにAPIキー";
 const MAP_ID = "406dd0712a472682fd022aa2";
 
 // タグを増やすときはここに追加
@@ -132,6 +113,26 @@ function initMap(){
 const sc = document.createElement("script");
 sc.src = `https://maps.googleapis.com/maps/api/js?key=${API_KEY}&libraries=marker&loading=async&callback=initMap&language=ja&region=JP`;
 document.head.append(sc);
+</script>
+<script>
+if (location.search === "?edit") {
+  const input = document.createElement("input");
+  input.placeholder = "GoogleマップのURLを貼る";
+  const out = document.createElement("textarea");
+  out.rows = 4; out.readOnly = true;
+  input.style.width = out.style.width = "100%";
+  out.onfocus = () => out.select();
+  input.oninput = () => {
+    const u = input.value;
+    const m = u.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/);
+    if (!m) { out.value = "場所を開いた状態の長いURLを貼ってください"; return; }
+    const n = u.match(/\/place\/([^\/]+)/);
+    let name = "名前";
+    try { if (n) name = decodeURIComponent(n[1].replace(/\+/g, " ")); } catch {}
+    out.value = `{ name: ${JSON.stringify(name)}, lat: ${m[1]}, lng: ${m[2]}, tag: "景色", date: "", memo: "" },`;
+  };
+  document.querySelector("aside h1").after(input, out);
+}
 </script>
 </body>
 </html>
