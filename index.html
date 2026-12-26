@@ -61,7 +61,7 @@ function initMap(){
     const position = {lat:p.lat, lng:p.lng};
     const marker = new google.maps.marker.AdvancedMarkerElement({map, position, content:pin, title:p.name, gmpClickable:true});
     const open = () => {
-      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b><br>${t.icon} ${esc(p.tag)} ${esc(p.date)}<br>${esc(p.memo)}</div>`);
+      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b><br>${t.icon} ${esc(p.tag)} ${esc(p.date)}<br>${esc(p.memo)}<br><a href="${esc(p.url?.startsWith("https://") ? p.url : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name))}" target="_blank" rel="noopener">Googleマップで開く</a></div>`);
       info.open({map, anchor:marker});
     };
     marker.addListener("click", open);
@@ -129,7 +129,7 @@ if (location.search === "?edit") {
     const n = u.match(/\/place\/([^\/]+)/);
     let name = "名前";
     try { if (n) name = decodeURIComponent(n[1].replace(/\+/g, " ")); } catch {}
-    out.value = `{ name: ${JSON.stringify(name)}, lat: ${m[1]}, lng: ${m[2]}, tag: "景色", date: "", memo: "" },`;
+    out.value = `{ name: ${JSON.stringify(name)}, lat: ${m[1]}, lng: ${m[2]}, tag: "景色", date: "", memo: "", url: ${JSON.stringify(u)} },`;
   };
   document.querySelector("aside h1").after(input, out);
 }
