@@ -28,7 +28,6 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
   <h1>Peregrination Log</h1>
   <div id="tags"></div>
   <ul id="list"></ul>
-  <small>地図をクリックすると、追加用の1行が表示されます。</small>
 </aside>
 <div id="map"></div>
 <script src="places.js"></script>
@@ -99,7 +98,7 @@ function initMap(){
   render();
   if (items.length) map.fitBounds(bounds, 40);
 
-  map.addListener("click", e => {
+    if (location.search === "?edit") map.addListener("click", e => {
     const box = document.createElement("textarea");
     box.value = `{ name: "名前", lat: ${e.latLng.lat().toFixed(5)}, lng: ${e.latLng.lng().toFixed(5)}, tag: "景色", date: "", memo: "" },`;
     box.rows = 5; box.cols = 28; box.readOnly = true;
