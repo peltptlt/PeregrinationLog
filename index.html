@@ -22,8 +22,7 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
 .pin span{transform:rotate(45deg)}
 @media (max-width:640px){body{flex-direction:column-reverse}aside{width:auto;height:40dvh;border:0}}
 
-</style>
-</head><script>
+</style><script>
 if (location.search === "?edit") {
   const input = document.createElement("input");
   input.placeholder = "GoogleマップのURLを貼る";
@@ -44,6 +43,7 @@ if (location.search === "?edit") {
 }
 </script>
 
+</head>
 <body>
 <aside>
   <h1>Peregrination Log</h1>
@@ -55,7 +55,7 @@ if (location.search === "?edit") {
 <script>
 // API
 const API_KEY = "AIzaSyDucuUF2QeTstnjdeFVX4MutCEpkI829fY";
-const MAP_ID = "PeregrinationLog";
+const MAP_ID = "406dd0712a472682fd022aa2";
 
 // タグを増やすときはここに追加
 const TAGS = {
