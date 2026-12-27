@@ -35,19 +35,25 @@ const GROUPS = {
     { name: "ぽんしゅ館 コンプレックス 角打ち", lat: 37.9116077, lng: 139.0605858, date: "居酒屋", memo: "", url: "https://www.google.co.jp/maps/place/%E3%81%BD%E3%82%93%E3%81%97%E3%82%85%E9%A4%A8+%E3%82%B3%E3%83%B3%E3%83%97%E3%83%AC%E3%83%83%E3%82%AF%E3%82%B9+%E8%A7%92%E6%89%93%E3%81%A1/@37.9115175,139.0603916,19.54z/data=!3m1!5s0x5ff4c99abffe22bf:0xb01df47d4d8024e5!4m6!3m5!1s0x5ff4c95e068f4983:0xdc6642d0ad1052ad!8m2!3d37.9116077!4d139.0605858!16s%2Fg%2F11rx6x5gwf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "王様の珈琲", lat: 37.6321746, lng: 138.9745115, date: "", memo: "カフェ", url: "https://www.google.co.jp/maps/place/%E7%8E%8B%E6%A7%98%E3%81%AE%E7%8F%88%E7%90%B2/@37.6364904,138.9688031,15.83z/data=!3m1!5s0x5ff4c99abffe22bf:0xb01df47d4d8024e5!4m14!1m7!3m6!1s0x5ff4c9e397c0d7f5:0x3c9dee57a712ef89!2z44G944KT44GX44KF6aSoIOOCs-ODs-ODl-ODrOODg-OCr-OCuSDniIblvL7jgYrjgavjgY7jgorlrrbvvIjmlrDmvZ_vvIk!8m2!3d37.9124911!4d139.0616422!16s%2Fg%2F11jycp3z0l!3m5!1s0x5ff4e23f1349fa47:0x23d8d27659028f06!8m2!3d37.6321746!4d138.9745115!16s%2Fg%2F11b6g7r7ny?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "こまつ", lat: 37.658509, lng: 138.923478, date: "", memo: "釜飯", url: "https://www.google.co.jp/maps/place/%E3%81%93%E3%81%BE%E3%81%A4/@37.6572084,138.9226985,17.87z/data=!3m1!5s0x5ff4c99abffe22bf:0xb01df47d4d8024e5!4m14!1m7!3m6!1s0x5ff4c9e397c0d7f5:0x3c9dee57a712ef89!2z44G944KT44GX44KF6aSoIOOCs-ODs-ODl-ODrOODg-OCr-OCuSDniIblvL7jgYrjgavjgY7jgorlrrbvvIjmlrDmvZ_vvIk!8m2!3d37.9124911!4d139.0616422!16s%2Fg%2F11jycp3z0l!3m5!1s0x5ff4e38b5b2abe79:0x8eb266b21c3e41f8!8m2!3d37.658509!4d138.923478!16s%2Fg%2F1td3fw9d?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    // 北陸
+
     // 東海
     { name: "小川商店", lat: 34.8503103, lng: 138.2518143, date: "", memo: "ハンバーグ", url: "https://www.google.co.jp/maps/place/%E5%B0%8F%E5%B7%9D%E5%95%86%E5%BA%97/@34.8517649,138.253101,16.25z/data=!3m1!5s0x601a4ff6d56ab201:0x80b4c1bef28c1a83!4m6!3m5!1s0x601a4556f99e6547:0x563a7d57816c690b!8m2!3d34.8503103!4d138.2518143!16s%2Fg%2F11c0pz77qf?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "山梨屋", lat: 34.7431897, lng: 137.9259381, date: "", memo: "寿司", url: "https://www.google.co.jp/maps/place/%E5%B1%B1%E6%A2%A8%E5%B1%8B/@34.7431897,137.9257772,21z/data=!4m6!3m5!1s0x601afad5cc24b977:0x35c4e8c458ef7360!8m2!3d34.7431897!4d137.9259381!16s%2Fg%2F1vcl3v2p?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "北京本店", lat: 34.967766, lng: 137.059191, date: "", memo: "北京飯", url: "https://www.google.co.jp/maps/place/%E5%8C%97%E4%BA%AC%E6%9C%AC%E5%BA%97/@34.9325915,137.5402174,9.92z/data=!4m6!3m5!1s0x60049961c40fb163:0x517f8b0393da8386!8m2!3d34.967766!4d137.059191!16s%2Fg%2F1td9_mx2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     // 近畿
     { name: "トミーズ", lat: 34.6779928, lng: 135.0948121, date: "", memo: "フライドポテト", url: "https://www.google.co.jp/maps/place/%E3%83%88%E3%83%9F%E3%83%BC%E3%82%BA/@34.7252137,135.0481302,10.79z/data=!4m6!3m5!1s0x6000877e0b6aabe5:0x889bdaad3e442f65!8m2!3d34.6779928!4d135.0948121!16s%2Fg%2F11g0hlyprj?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    // 中国
+    
     // 四国
     { name: "お好み焼き 日の出", lat: 33.8649797, lng: 132.7191433, date: "", memo: "三津浜焼", url: "https://www.google.co.jp/maps/place/%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D+%E6%97%A5%E3%81%AE%E5%87%BA/@33.864489,132.7269727,16.29z/data=!4m6!3m5!1s0x354fe54665fab633:0x46a983e694198c4c!8m2!3d33.8649797!4d132.7191433!16s%2Fg%2F1tmk69g1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "室玄", lat: 33.2691975, lng: 134.1608055, date: "", memo: "かつおの藁焼き", url: "https://www.google.co.jp/maps/place/%E5%AE%A4%E7%8E%84/@33.2678857,134.1588338,18.33z/data=!4m6!3m5!1s0x354d8d8b53fb9225:0x8700110a1bf8cac9!8m2!3d33.2691975!4d134.1608055!16s%2Fg%2F11s6cnq76x?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     // 九州
+    { name: "西新初喜 マークイズ店（黒毛和牛焼肉･博多もつ鍋）", lat: 33.5932143, lng: 130.3629662, date: "", memo: "もつ鍋", url: "https://www.google.co.jp/maps/place/%E8%A5%BF%E6%96%B0%E5%88%9D%E5%96%9C+%E3%83%9E%E3%83%BC%E3%82%AF%E3%82%A4%E3%82%BA%E5%BA%97%EF%BC%88%E9%BB%92%E6%AF%9B%E5%92%8C%E7%89%9B%E7%84%BC%E8%82%89%EF%BD%A5%E5%8D%9A%E5%A4%9A%E3%82%82%E3%81%A4%E9%8D%8B%EF%BC%89/@33.5873066,130.3437007,15z/data=!4m10!1m2!2m1!1z44KC44GkIOilv-aWsA!3m6!1s0x354193ba0cb1e307:0x9f797e9f3298fa15!8m2!3d33.5932143!4d130.3629662!15sCg3jgoLjgaQg6KW_5pawWg8iDeOCguOBpCDopb_mlrCSARN5YWtpbmlrdV9yZXN0YXVyYW50mgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDJ0S1NVNXFXbnBSYWtZMlUycGFUbGRWU2tka1ZYaDJZMFpOTWxSVlJSQULgAQD6AQQIIRAm!16s%2Fg%2F11gy2rg72g?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "コッコファームたまご庵レストラン", lat: 32.9468809, lng: 130.8234874, date: "", memo: "卵・味噌汁", url: "https://www.google.co.jp/maps/place/%E3%82%B3%E3%83%83%E3%82%B3%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%81%9F%E3%81%BE%E3%81%94%E5%BA%B5%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3/@32.9432306,130.8257783,14z/data=!4m6!3m5!1s0x3540e313ecb6fc29:0xb36679ad6db161a6!8m2!3d32.9468809!4d130.8234874!16s%2Fg%2F12lk1w8q5?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "おぐらチェーン レストラン つの", lat: 32.2825497, lng: 131.5695718, date: "", memo: "チキン南蛮", url: "https://www.google.co.jp/maps/place/%E3%81%8A%E3%81%90%E3%82%89%E3%83%81%E3%82%A7%E3%83%BC%E3%83%B3+%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3+%E3%81%A4%E3%81%AE/@32.2768777,131.5609697,15.75z/data=!4m6!3m5!1s0x354742faf6c8f0dd:0xb058fa8a265ef159!8m2!3d32.2825497!4d131.5695718!16s%2Fg%2F1tkv7kr9?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "おぐら 本店", lat: 31.9158801, lng: 131.423694, date: "", memo: "チキン南蛮", url: "https://www.google.co.jp/maps/place/%E3%81%8A%E3%81%90%E3%82%89+%E6%9C%AC%E5%BA%97/@31.9843808,131.1465386,11.08z/data=!4m6!3m5!1s0x3538b76a8017a36b:0xfa891ac222318933!8m2!3d31.9158801!4d131.423694!16s%2Fg%2F1tfjc9b3?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
-    { name: "ステッピンライオン", lat: 30.5328329, lng: 130.9612024, date: "ハンバーガー", memo: "", url: "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%86%E3%83%83%E3%83%94%E3%83%B3%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3/@30.5343132,130.9585459,17.5z/data=!4m6!3m5!1s0x353c6009002d1a3d:0x6314f18035d549be!8m2!3d30.5328329!4d130.9612024!16s%2Fg%2F1vntgnsv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "ステッピンライオン", lat: 30.5328329, lng: 130.9612024, date: "", memo: "ハンバーガー", url: "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%86%E3%83%83%E3%83%94%E3%83%B3%E3%83%A9%E3%82%A4%E3%82%AA%E3%83%B3/@30.5343132,130.9585459,17.5z/data=!4m6!3m5!1s0x353c6009002d1a3d:0x6314f18035d549be!8m2!3d30.5328329!4d130.9612024!16s%2Fg%2F1vntgnsv?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
 
   // ===== 景色 =====
@@ -86,6 +92,8 @@ const GROUPS = {
     { name: "加茂湖展望の丘（原黒）", lat: 38.0675492, lng: 138.4384696, date: "", memo: "牡蠣養殖", url: "https://www.google.co.jp/maps/place/%E5%8A%A0%E8%8C%82%E6%B9%96%E5%B1%95%E6%9C%9B%E3%81%AE%E4%B8%98%EF%BC%88%E5%8E%9F%E9%BB%92%EF%BC%89/@38.0681046,138.4396314,18z/data=!4m6!3m5!1s0x5ff35c4ad78dc851:0x6c905749dbe6078f!8m2!3d38.0675492!4d138.4384696!16s%2Fg%2F11fz9y30d6?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     // 北陸
     { name: "称名滝見台園地", lat: 36.5751234, lng: 137.5195536, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E7%A7%B0%E5%90%8D%E6%BB%9D%E8%A6%8B%E5%8F%B0%E5%9C%92%E5%9C%B0/@36.57519,137.5210593,17.92z/data=!4m6!3m5!1s0x5ff7e8cf26c38309:0xc9fedac5762c73!8m2!3d36.5751234!4d137.5195536!16s%2Fg%2F11c30_txz8?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    // 東海
+
     // 近畿
     { name: "天地魔闘の構えの地", lat: 35.2640436, lng: 135.5529115, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%80%92601-0751+%E4%BA%AC%E9%83%BD%E5%BA%9C%E5%8D%97%E4%B8%B9%E5%B8%82%E7%BE%8E%E5%B1%B1%E7%94%BA%E5%B3%B6%E4%B8%8A%E5%B0%8F%E6%A0%97%E6%A0%96/@35.2639239,135.5517156,18z/data=!3m1!4b1!4m6!3m5!1s0x600035bb38287857:0x2ea1b31623ccd5e3!8m2!3d35.2640436!4d135.5529115!16s%2Fg%2F1pxxxtk_1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     // 中国
@@ -168,13 +176,18 @@ const GROUPS = {
     { name: "新潟市水族館 マリンピア日本海", lat: 37.923672, lng: 139.0280003, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E6%96%B0%E6%BD%9F%E5%B8%82%E6%B0%B4%E6%97%8F%E9%A4%A8+%E3%83%9E%E3%83%AA%E3%83%B3%E3%83%94%E3%82%A2%E6%97%A5%E6%9C%AC%E6%B5%B7/@37.9069035,139.1139007,11.96z/data=!3m1!5s0x5ff4c9e0a4a4934b:0x9674b076e5b145cf!4m6!3m5!1s0x5ff4c9e0c1cec981:0xbd49fb309db003df!8m2!3d37.923672!4d139.0280003!16s%2Fg%2F122c668j?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "北方文化博物館", lat: 37.8296883, lng: 139.1521849, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%8C%97%E6%96%B9%E6%96%87%E5%8C%96%E5%8D%9A%E7%89%A9%E9%A4%A8/@37.8257222,139.1483062,15.75z/data=!4m6!3m5!1s0x5ff4d02bb280ba67:0xf54d2fe497e31dce!8m2!3d37.8296883!4d139.1521849!16s%2Fg%2F1224zmb7?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     { name: "彌彦神社", lat: 37.7065836, lng: 138.826233, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%BD%8C%E5%BD%A6%E7%A5%9E%E7%A4%BE/@37.7072194,138.8018367,13.5z/data=!3m1!5s0x5ff4c99abffe22bf:0xb01df47d4d8024e5!4m14!1m7!3m6!1s0x5ff4c9e397c0d7f5:0x3c9dee57a712ef89!2z44G944KT44GX44KF6aSoIOOCs-ODs-ODl-ODrOODg-OCr-OCuSDniIblvL7jgYrjgavjgY7jgorlrrbvvIjmlrDmvZ_vvIk!8m2!3d37.9124911!4d139.0616422!16s%2Fg%2F11jycp3z0l!3m5!1s0x5ff4ef6ee5f883d5:0x65920da6ba5f943d!8m2!3d37.7065836!4d138.826233!16s%2Fm%2F0nb2n9d?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    // 北陸
+    // 東海
+    // 近畿
+    // 中国
     // 四国
     { name: "室戸ドルフィンセンター", lat: 33.2682771, lng: 134.1596128, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%AE%A4%E6%88%B8%E3%83%89%E3%83%AB%E3%83%95%E3%82%A3%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/@33.2680762,134.1597027,19.5z/data=!4m6!3m5!1s0x354d8c24e13a5d3d:0xf27154ca500468d7!8m2!3d33.2682771!4d134.1596128!16s%2Fg%2F1tgb54kb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    // 九州
   ],
 
   // ===== 物産 =====
   "物産": [
-    // 新潟
+    // 甲信越
     { name: "ストックバスターズ 燕店", lat: 37.6489605, lng: 138.9002424, date: "", memo: "金物", url: "https://www.google.co.jp/maps/place/%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA+%E7%87%95%E5%BA%97/@37.7653528,138.5554257,9.54z/data=!4m6!3m5!1s0x5ff4e37ec4856975:0xbf8bc8429364bc81!8m2!3d37.6489605!4d138.9002424!16s%2Fg%2F1thl0pvg?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
 };
