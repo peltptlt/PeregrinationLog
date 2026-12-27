@@ -123,6 +123,9 @@ const GROUPS = {
   "鑑賞": [
     // 北海道
     { name: "博物館網走監獄", lat: 43.9952454, lng: 144.2299177, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%8D%9A%E7%89%A9%E9%A4%A8%E7%B6%B2%E8%B5%B0%E7%9B%A3%E7%8D%84/@43.9748401,144.0645133,11.46z/data=!4m6!3m5!1s0x5f6d346b1cc3b181:0xa7d6c8cb14d85eed!8m2!3d43.9952454!4d144.2299177!16s%2Fg%2F122jqll9?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    { name: "ホースガーデンMURANAKA", lat: 42.8692129, lng: 141.5626335, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E3%83%9B%E3%83%BC%E3%82%B9%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3MURANAKA/@42.866581,141.5559995,16.33z/data=!4m6!3m5!1s0x5f7527eef9b6ffb9:0xad0fd6d6dac411e1!8m2!3d42.8692129!4d141.5626335!16s%2Fg%2F1v8k_drb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
+    // 東北
+    { name: "弘前城", lat: 40.6079159, lng: 140.4636654, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%BC%98%E5%89%8D%E5%9F%8E/@40.6309773,140.4557303,13.71z/data=!4m6!3m5!1s0x5f9b01c41b4a4d5b:0x49498bb2c56dcef0!8m2!3d40.6079159!4d140.4636654!16zL20vMDZrNG13?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
     // 四国
     { name: "室戸ドルフィンセンター", lat: 33.2682771, lng: 134.1596128, date: "", memo: "", url: "https://www.google.co.jp/maps/place/%E5%AE%A4%E6%88%B8%E3%83%89%E3%83%AB%E3%83%95%E3%82%A3%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/@33.2680762,134.1597027,19.5z/data=!4m6!3m5!1s0x354d8c24e13a5d3d:0xf27154ca500468d7!8m2!3d33.2682771!4d134.1596128!16s%2Fg%2F1tgb54kb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" },
   ],
