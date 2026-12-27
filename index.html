@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;background:none;cursor:pointer}
 #list button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 0}
 .pin{width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);cursor:pointer;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 1px 4px #0006}
 .pin span{transform:rotate(45deg)}
+.pin.closed{background:#888!important;opacity:.7}
 @media (max-width:640px){body{flex-direction:column-reverse}aside{width:auto;height:40dvh;border:0}}
 
 </style>
@@ -59,13 +60,13 @@ function initMap(){
   const items = PLACES.map(p => {
     const t = TAGS[tagsOf(p)[0]] || {icon:"📍",color:"#666"};
     const pin = document.createElement("div");
-    pin.className = "pin";
+    pin.className = p.closed ? "pin closed" : "pin";
     pin.style.background = t.color;
     pin.innerHTML = `<span>${t.icon}</span>`;
     const position = {lat:p.lat, lng:p.lng};
     const marker = new google.maps.marker.AdvancedMarkerElement({map, position, content:pin, title:p.name, gmpClickable:true});
     const open = () => {
-      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b><br>${tagsOf(p).map(n => (TAGS[n]?.icon || "📍") + " " + esc(n)).join(" ")} ${esc(p.date)}<br>${esc(p.memo)}<br><a href="${esc(p.url?.startsWith("https://") ? p.url : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name))}" target="_blank" rel="noopener">Googleマップで開く</a></div>`);
+      info.setContent(`<div style="color:#222"><b>${esc(p.name)}</b>${p.closed ? "(閉店)" : ""}<br>${tagsOf(p).map(n => (TAGS[n]?.icon || "📍") + " " + esc(n)).join(" ")} ${esc(p.date)}<br>${esc(p.memo)}<br><a href="${esc(p.url?.startsWith("https://") ? p.url : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.name))}" target="_blank" rel="noopener">Googleマップで開く</a></div>`);
       info.open({map, anchor:marker});
     };
     marker.addListener("click", open);
@@ -83,7 +84,7 @@ function initMap(){
       marker.map = show ? map : null;
       if (!show) return;
       const li = document.createElement("li");
-      li.innerHTML = `<button>${t.icon} ${esc(p.name)}</button>`;
+      li.innerHTML = `<button>${t.icon} ${esc(p.name)}${p.closed ? "(閉店)" : ""}</button>`;
       li.onclick = () => { map.setCenter(marker.position); map.setZoom(14); open(); };
       list.append(li);
     });
